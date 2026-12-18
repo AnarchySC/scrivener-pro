@@ -30,7 +30,7 @@ button{font-family:inherit}
 html{scroll-behavior:smooth}
 [hidden]{display:none !important}
 a:focus-visible,button:focus-visible{outline:2px solid #F2A541;outline-offset:3px}
-@media (max-width:600px){#q-list > div > div:last-child{padding-left:0 !important}}
+@media (max-width:600px){#q-list > div > div:last-child{padding-left:0 !important}#q-list button{padding:0 10px !important;flex:1 1 0;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2A541;outline-offset:3p
 </a>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
 <a href="#test" style="color: #ECE7DC; text-decoration: none;">The test</a>
-<a href="#fix" style="color: #ECE7DC; text-decoration: none;">What I fix</a>
+<a href="#fix" style="color: #ECE7DC; text-decoration: none;">What I check</a>
 <a href="#how" style="color: #ECE7DC; text-decoration: none;">How it works</a>
 <a href="#who" style="color: #ECE7DC; text-decoration: none;">Who I am</a>
 <a href="#faq" style="color: #ECE7DC; text-decoration: none;">Questions</a>
@@ -258,7 +258,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2A541;outline-offset:3p
 <!-- CTA -->
 <div id="talk" style="border-top: 1px solid #262A31; background: #17140E;">
 <div style="max-width: 1160px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F2A541; letter-spacing: 0.08em;">PRICING</div>
 <h2 style="margin: 0; font-size: clamp(36px, 5.5vw, 68px); line-height: 1.02; font-weight: 800; max-width: 900px;">Find out what's open before someone else does.</h2>
+</div>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D6D0C3; max-width: 680px;">You get a report of what's putting you at risk and what you're overpaying for, ranked by what matters most, plus a recorded walkthrough and a flat quote for anything worth fixing. There's no contract and no retainer. The price is posted below, because I don't think you should have to sit through a sales call to find it out.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; width: 100%; max-width: 900px;">
 <div style="flex: 1 1 240px; box-sizing: border-box; padding: 26px; border: 1px solid #6B5A36; border-radius: 6px; display: flex; flex-direction: column; gap: 8px;">
@@ -277,9 +280,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #F2A541;outline-offset:3p
 <div style="font-size: 15px; line-height: 1.5; color: #C9C3B6;">One-time flat fee. $7,500 up to 1,000 users; over that, a flat quote.</div>
 </div>
 </div>
-<div style="display: flex; gap: 16px; align-items: flex-start; max-width: 900px; padding: 22px 24px; border-top: 1px solid #6B5A36; border-bottom: 1px solid #6B5A36;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; max-width: 900px; padding: 22px 24px; border-top: 1px solid #6B5A36; border-bottom: 1px solid #6B5A36;">
 <div style="font-size: 22px; font-weight: 800; color: #F2A541; flex: 0 0 auto;">The guarantee.</div>
-<div style="font-size: 17px; line-height: 1.6; color: #ECE7DC;">If I don't find at least three things worth fixing, you don't owe me anything.</div>
+<div style="flex: 1 1 260px; font-size: 17px; line-height: 1.6; color: #ECE7DC;">If I don't find at least three things worth fixing, you don't owe me anything.</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px;">
 <a href="#contact" id="book" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #F2A541; color: #14110B; font-weight: 800; font-size: 17px; text-decoration: none; border-radius: 4px;">Book a checkup</a>
@@ -328,7 +331,7 @@ var FORM_KEY = "909a7005-fdfd-4136-8d1e-892090b535fe";
 // ====================================================================
 
 var Q = [["Does every single user, admins included, have MFA turned on and enforced?", "If even one account doesn't have MFA, a guessed password gets someone in. Almost all of these attacks are just password guessing, and MFA set up properly stops nearly all of them."], ["Do you have fewer than five Global Admins, and could you name every one of them?", "A Global Admin can change anything in your Microsoft 365. Attackers go after these accounts first, and the more of them you have, the more chances they get."], ["Is legacy authentication (old POP, IMAP, basic auth sign-ins) blocked in your tenant?", "These older sign-in methods don't support MFA at all. If they're still on, an attacker can use them to get around your MFA completely."], ["When someone leaves, is their account disabled the same day?", "Old accounts are often still licensed and can still sign in. If someone gets into one, nobody notices, because nobody is using it."], ["Do you have Conditional Access policies (or at least Security Defaults) turned on?", "Without Conditional Access, Microsoft 365 treats a sign-in from a strange country at 3 a.m. the same as one from your office on a Tuesday."], ["Could you list every third-party app your users have allowed into their email or files?", "Some phishing tricks don't steal a password at all. They get an employee to click Accept on a fake app, and that app can keep reading their email even after the password is changed."], ["Is your email domain protected with DMARC, so nobody can send email pretending to be you?", "Without DMARC, anyone can send email that looks like it came from your domain. That's how fake invoices land in your customers' inboxes with your name on them."], ["Have your service account passwords been changed in the last year?", "Old service account passwords are a favorite target. They often have broad access, never expire, and nobody remembers what uses them."], ["Are your backups tested, and would they survive an attacker with admin rights?", "Ransomware crews delete backups first. If an admin account can wipe your backups, then so can whoever steals that admin account."], ["Do you know whether you're paying for Microsoft 365 licenses nobody uses?", "Licenses for people who left, or plans bigger than you need, get billed every month. Cleaning this up often pays for the checkup."]];
-var BANDS = [["Tight ship. Probably.", "You're ahead of most small businesses. The catch is that this test only knows what you think is true. A checkup looks at the actual settings, and it often turns up some money you're wasting too. If I don't find anything worth fixing, you don't pay."], ["Cracks in the hull.", "None of this is unusual. These are the same gaps automated attacks check for all day long. They aren't hard to fix, but right now they're open."], ["The door is open.", "If an attacker looked at your setup tonight, they'd find several easy ways in. The average email-compromise loss reported to the FBI last year was around $123,000. The fixes for what you just described cost a small fraction of that."], ["You're already on someone's list.", "Automated tools are scanning for setups like this one around the clock. Almost everything you answered No or Not sure to can be fixed quickly and after hours, but I wouldn't wait on it."]];
+var BANDS = [["Tight ship. Probably.", "You're ahead of most small businesses. The catch is that this test only knows what you think is true. A checkup looks at the actual settings, and it often turns up some money you're wasting too. If I don't find anything worth fixing, you don't pay."], ["Cracks in the hull.", "None of this is unusual. These are the same gaps automated attacks check for all day long. They aren't hard to fix, but right now they're open."], ["The door is open.", "If an attacker looked at your setup tonight, they'd find several easy ways in. The average email-compromise loss reported to the FBI in 2025 was around $123,000. The fixes for what you just described cost a small fraction of that."], ["You're already on someone's list.", "Automated tools are scanning for setups like this one around the clock. Almost everything you answered No or Not sure to can be fixed quickly and after hours, but I wouldn't wait on it."]];
 var answers = {};
 var resultsBody = "";
 var ON = "background:#F2A541;color:#14110B;border:1px solid #F2A541;";
